@@ -4,6 +4,7 @@ import os
 import pandas as pd
 
 def extract():
+    """Extracts raw data"""
     load_dotenv()
     api = os.getenv('APIKEY')
 
@@ -36,6 +37,7 @@ def extract():
     df.to_csv('coindata.csv',index=False)
 
     print('Saved',df.shape[0],'rows of data')
+    print("Extraction completed")
     return df
 
 if __name__=="__main__":

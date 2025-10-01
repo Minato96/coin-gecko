@@ -3,6 +3,7 @@ import numpy as np
 from extract import extract
 
 def transform(data):
+    """Cleans raw data into processed data"""
     data.dropna(subset=['symbol','fully_diluted_valuation','atl','total_supply'],inplace=True)
 
     data.drop(columns=['roi'],inplace=True)
@@ -15,6 +16,7 @@ def transform(data):
     for col in cols:
         data[col] = pd.to_numeric(data[col], errors='coerce')
     
+    print("transform completed")
     return data
 
 if __name__=='__main__':
